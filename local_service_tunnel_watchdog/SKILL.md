@@ -2,7 +2,7 @@
 
 ## Keep the frequent check fast and bounded
 
-- Put the whole health check in one idempotent script and run it with one `muse.exec` call, so the run spends its budget on the check rather than on many separate tool calls and exploratory reads.
+- Put the whole health check in one idempotent script and run it with one `muse.exec` call, and decide from its compact status line. Extra file reads, directory probes and separate verification calls consume the same budget as the check and can time out a run whose health steps already succeeded.
 
 - Budget the fast path well under both the schedule interval and the run time limit, and cap every network call inside it, with a short `--max-time` on each `curl` and a connect timeout on `ssh`.
 
@@ -24,7 +24,7 @@
 
 ## Keep slow link syncs out of the fast path
 
-- Compare the active public address with the last synced address inside the script and skip every sync step when they match.
+- Compare the active public address with the last synced address for every sync target inside the script and skip every sync step, including a scripted pages push, when they all match. Do not run a sync step just because the job body lists it in sequence.
 
 - Treat an asynchronous edit, such as updating a Space or page that points at the tunnel, as fire and record rather than wait and confirm, because a builder that is still starting when the run budget ends marks a healthy check incomplete and leaves the recorded link stale.
 
@@ -41,6 +41,8 @@
 - Split the slow step out of the frequent check instead of lengthening the interval or raising retries, and keep the frequent run to probing, restarting and recording.
 
 - Show the user the exact schedule or job body change you propose and wait for their yes before you apply it, since a watchdog job usually carries their standing instructions.
+
+- Treat repeated timeouts where the local and public checks returned success as the trigger to propose that split in the same report, rather than reporting the link healthy and waiting for a later review. A healthy address does not certify a check that keeps exhausting its budget.
 
 - Verify the fix over several runs, including one where the tunnel address actually changes, before you call the watchdog healthy.
 

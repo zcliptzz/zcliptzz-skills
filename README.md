@@ -20,3 +20,8 @@ Synced from `~/workspace/custom-skills/` — the workspace copy is the source of
 - `video-editing` — AI video editing (each::sense)
 - `viral-generator-builder` — viral generator builder
 - `viral-video-teardown-remake` — teardown and remake viral videos
+- `eating-be-happy-page` — kelola Page Eating be happy
+- `telegram_cold_archive` — arsip dingin per konten jadi ke Telegram
+- `yt-dlp-download` — download sumber YouTube 1080p pakai yt-dlp
+
+Lihat `SKILLS-LIST.md` untuk daftar lengkap + fungsi tiap skill.

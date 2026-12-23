@@ -15,12 +15,13 @@ skill_improvement:
   - message:assistant-msg-aa193fac-b78a-4391-b5b9-198f7ea17f30
   - message:assistant-msg-a9a4bc55-f5f0-447b-a86b-35d342dd5d48
   - /opt/muse/skills/social-publishing/SKILL.md
+  - message:assistant-msg-01a29eb1-f086-77d0-8df8-5be25564d235
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: In the 14 days after install, no batch attempts a post to a Page while a stale pending approval for that Page is unresolved, no duplicate write is sent while an equivalent write is pending, and fewer batches are lost to stale-card blocking than the TBQ wave 3 0 of 6 case in the 2026-12-02 to 2026-12-05 evidence window.
+    success_criterion: In the 14 days after install, no batch attempts a post to a Page while a stale pending approval for that Page is unresolved, no duplicate write is sent while an equivalent write is pending or another chat session is running the same account, no short retry is offered after a limit follows successes in the same session, and fewer batches are lost to stale-card blocking than the TBQ wave 3 0 of 6 case in the 2026-12-02 to 2026-12-05 evidence window.
     window_days: 14
   needs_review: false
-  rationale: 'Amendment to social_publishing, reviewed 2026-12-20 against base revision 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7, which still contains no rolling-window check and no stale pending approval handling, so the amendment stays active. Evidence from 2026-12-02 to 2026-12-05: one stale pending approval card blocks all further writes to a Page (TBQ wave 3 0 of 6 on 4 Dec, blocked by a stale card requested 15:42; Luthfi-2 duplicate-write rejection on 4 Dec; World retry 4 stopped after two unanswered cards on 5 Dec), while TBQ wave 3 recovered 6 of 6 the same evening when Fer approved promptly. No social publishing batch ran between 2026-12-05 and 2026-12-20, so the measurement criterion is untested rather than met and review was extended to 2027-01-03.'
-  review_after: 2027-01-03T00:00:00+00:00
-  reviewed_at: 2026-12-20T00:00:00+00:00
+  rationale: 'Amendment to social_publishing, base revision 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7 unchanged at the 2026-12-23 review. The 2026-12-22 session validated the rolling guidance added the day before: a midday retry was held with the trailing window math shown and the user chose to wait, then the night session scheduled 5 of 7 one at a time, stopped at the first limit, and left the remaining two for the next session with no duplicate. Two parallel retry orders in other chats that night were also held because the main session was already running the same account. Added a bullet to check for a session already running in another chat before firing a batch or retry. Review again after the next batch or 2027-01-05.'
+  review_after: 2027-01-05T00:00:00+00:00
+  reviewed_at: 2026-12-23T00:00:00+00:00
   run_id: sirun_84065cbe45ac4a31858784b8e8b1ed90

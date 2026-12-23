@@ -11,12 +11,13 @@ skill_improvement:
   - conversation.md sources 138 to 156 mission-control-ensure worker messages 2026-12-17
   - ~/workspace/mission-control/ensure.sh
   - ~/workspace/mission-control/watchdog.sh
+  - what-went-wrong.md 2026-12-22 mission-control-ensure timeouts 13:36 to 20:56 WIB
   measurement:
     proxy_metric_id: objective_success_rate
     success_criterion: In the 14 days after install, no frequent watchdog run times out while its health steps actually succeeded, no run waits on an asynchronous link edit inside the check, and a changed public URL is synced once rather than re-edited by overlapping runs.
     window_days: 14
   needs_review: false
-  rationale: 'what-went-wrong.md lists 11 mission-control-ensure timeouts on 2026-12-17 between 15:01 and 16:36 WIB, each exhausting the 300 second budget of a 5 minute interval job. The worker messages in conversation.md show the mechanism. Several runs completed ensure, local and public 200 checks and the pages sync yet were still marked incomplete on timeout, and one run timed out with the Space link edit still pending_init, leaving the recorded link stale. The scripts themselves are bounded, with curl capped at 5 to 10 seconds and tunnel startup capped at 30 seconds, so the budget is consumed by agent steps and by waiting on the asynchronous artifact edit inside the frequent check, and the next run starts 5 minutes later and repeats the same work. No shipped or learned skill covers keeping a local service and tunnel alive, as checked with muse.skill_search. This skill therefore teaches one bounded fast path, a nonblocking lock, publishing a URL only after it verifies, and recording a pending slow sync instead of waiting for it or re-firing it. The two existing managed skills need no change. The social publishing amendment base revision is unchanged and both review dates are still ahead, and no user message arrived in this window to correct either skill.'
+  rationale: 'Reviewed 2026-12-23 because timeouts recurred: what-went-wrong.md lists five mission-control-ensure timeouts and one failure on 2026-12-22. Worker reports show local and public checks returning 200 in most of them, with the budget spent on inline Space edits, pages sync steps and separate verification calls, and two runs timed out before a sync step that the recorded addresses showed was not needed. The existing fast path guidance was not being applied by the job body. Added bullets to skip every sync target when addresses match, keep the agent side to one script call and its status line, and treat repeated healthy but timed out runs as the trigger to propose the job body split in the same report. Review after 2027-01-01 or sooner if timeouts continue.'
   review_after: 2027-01-01T00:00:00+00:00
-  reviewed_at: 2026-12-18T00:00:00+00:00
+  reviewed_at: 2026-12-23T00:00:00+00:00
   run_id: skill-improvement-2026-12-18

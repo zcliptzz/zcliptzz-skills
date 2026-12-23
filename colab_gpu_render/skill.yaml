@@ -11,12 +11,13 @@ skill_improvement:
   - /home/hatch/workspace/custom-skills/colab_gpu_render/skill.yaml
   - ~/MEMORY.md
   - ~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  - message:assistant-msg-7ce1cb9a-6b7d-1179-6940-1734b2f6e79f
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: In the 14 days after install, every Colab render that writes to Drive mounts Drive and completes any phone verification before rendering starts, no render starts when its copy step will need a tap from an unavailable user, and no completed render is lost because the Drive copy required a tap at the end.
+    success_criterion: In the 14 days after install, every Colab render that writes to Drive starts only after explicit tap standby confirmation, mounts Drive and completes any phone verification before rendering starts, no session is left waiting hours for a tap, and no completed render is lost because the Drive copy required a tap at the end.
     window_days: 14
   needs_review: false
-  rationale: 'The current colab_gpu_render SKILL.md covers notebook cells, GPU confirmation, small batches and ffprobe verification but contains no Drive mount or phone verification ordering, as read directly from /home/hatch/workspace/custom-skills/colab_gpu_render/SKILL.md. The 6 Dec Eating Series 3 evidence in the run packet and MEMORY.md shows a render that succeeded 3 of 3 in Colab and was then lost because the Drive copy needed a phone tap while Fer was asleep and the session died at 00:54, leaving stock at 6 of 60. ALIGNMENT_SYNTHESIS.md records the corrected order as mount Drive and tap at the start, then render. Adding a Mount Drive and complete verification first section and a Drive readability check before ending the session addresses that exact loss mechanism without changing the existing GPU, batch or verification instructions. No other proposal is made: social_publishing_rolling_limits already covers stale pending approvals and the 7 Dec TBQ wave 4 retry followed its stop rule, the delegated and cron failures carry generic detail with empty subagent transcripts, and only 2 learned skills are active so consolidation does not apply.'
-  review_after: 2026-12-21T09:56:14.661793+00:00
-  reviewed_at: 2026-12-07T09:56:14.661793+00:00
+  rationale: 'Reviewed 2026-12-23 after the next render. On 2026-12-23 at 00:20 WIB the user ordered a render first and the session started without an explicit standby confirmation for the phone tap. The tap prompt went out at 00:26, no tap arrived, and the session died at 02:26 with Drive unmounted and 0 episodes rendered, though the source was safe in Drive. Mounting Drive first was followed, so the gap is earlier: a late night order to render is not tap standby. Added bullets to get explicit standby confirmation before starting, ping once with the number, and not leave a session waiting for hours. Review after the next render that writes to Drive or 2027-01-05.'
+  review_after: 2027-01-05T00:00:00+00:00
+  reviewed_at: 2026-12-23T00:00:00+00:00
   run_id: sirun_fb522aa7a60d4d429f791ae0596cc535

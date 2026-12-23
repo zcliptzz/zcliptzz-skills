@@ -24,11 +24,13 @@
 
 ## Mount Drive and complete verification first
 
+- Get an explicit standby confirmation for the phone tap before you start the session, because an order to start rendering late at night is not the same as the user standing by with their phone. Ask for that confirmation first when it is missing, even when the source upload can proceed without it.
+
 - Mount Drive at the start of the Colab session before you download sources or start a render.
 
-- Complete any phone verification tap for the Drive mount and confirm the mount is ready before you run a render cell.
+- Ping once when the tap prompt is live with the exact number to tap, complete the tap, and confirm the mount is ready and the output folder is writable before you run a render cell.
 
-- Wait for the user to tap Yes and the number and confirm the output folder is writable before you render.
+- Do not leave a session waiting at the mount for hours when no tap arrives. End or abandon it, report that nothing rendered and where the source is safe, and offer a retry for a time when the user confirms standby.
 
 - Do not start a render that will need a phone tap at the copy step when the user is asleep or unavailable.
 

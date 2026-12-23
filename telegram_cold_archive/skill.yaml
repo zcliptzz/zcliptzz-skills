@@ -1,0 +1,22 @@
+name: telegram_cold_archive
+title: Archive Finished Content to Telegram
+description: Archive each finished piece of content whole to a private Telegram channel with the local tgstore tool, as a cold backup that never replaces the local copy.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - ~/workspace/telegram-storage/README.md
+  - message:d105486e-2837-43fd-8492-5ce336c19984
+  - message:064d4771-522e-456e-954e-7e23886e603d
+  - message:assistant-msg-194136b3-1f8e-5b19-13ce-6b17ab1fa775
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 days after install, finished content is archived whole per piece on a nightly budget that fits the run window, no unattended run stalls on an approval card, no bulk or partial migration is proposed, no local file is deleted by archiving, no duplicate upload of an already archived hash occurs, and any restore is verified by hash before it is reported good.
+    window_days: 14
+  needs_review: false
+  rationale: 'Reviewed 2026-12-23 after the first two nightly runs. The first night archived 0 files because the run waited on an approval card while the user slept. The next runs were partial both nights, cut off after about 80 minutes, because the approved 2.5 GB budget needs about 104 minutes at the measured 0.4 MB per second. Dedupe made each partial safe to resume with no doubles and no local deletions, and a smaller 1.8 GB budget was proposed but not yet decided by the user. Added bullets to size the budget to the run window with the math shown before changing an approved budget, and to preflight approval and network access while the user is awake. Review after 2027-01-05.'
+  review_after: 2027-01-05T00:00:00+00:00
+  reviewed_at: 2026-12-23T00:00:00+00:00
+  run_id: skill-improvement-2026-12-22

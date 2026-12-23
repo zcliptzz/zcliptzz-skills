@@ -6,11 +6,19 @@
 
 - Before you schedule or publish a batch, count how many posts that account published in the trailing 24 hours and note the time of the oldest post in that window.
 
+- Before you fire a batch or a retry, check whether another chat or session is already running posts for the same account, because the daily limit is shared across Pages and a parallel retry can duplicate a queued post or burn the quota the running session needs. Hold the parallel attempt and tell the user where the item sits in the running session instead.
+
 - When the count is at or near the limit, defer the batch until the oldest post in the window ages past 24 hours instead of attempting the slot and burning approval cards.
 
 - Check the reset rule for each platform in its connector doc before you assume a local midnight reset, and convert any stated reset time to the user timezone before you schedule the batch.
 
 - When a 429 arrives, stop the batch for that account, record which posts were attempted and which were not, and resume only after capacity has rolled back, starting with the oldest deferred post.
+
+- Do not offer a retry in a few minutes after a limit stops a batch that already scheduled several posts in the same session, because those successes still count in the trailing 24 hours and a temporary limit message does not mean a short wait clears it.
+
+- State the count of successes already inside the window and offer the next session after the oldest of them ages past 24 hours instead, with a reminder set for that session so it is not left to memory.
+
+- When the user orders a short retry anyway, state that window math first and then follow their order once, without presenting the short retry as likely to work.
 
 ## Clear a stale pending approval before a batch
 
